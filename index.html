@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preposition & Phrasal Verb Practice</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+      }
+      .app {
+        width: 95%;
+        max-width: 480px;
+        background: #020617;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      }
+      h1 {
+        text-align: center;
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+      .card {
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .question {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .options {
+        margin-top: 14px;
+        display: grid;
+        gap: 10px;
+      }
+      .option {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        cursor: pointer;
+      }
+      .option:hover {
+        background: #1e293b;
+      }
+      .correct {
+        background: #166534;
+        border-color: #22c55e;
+      }
+      .wrong {
+        background: #7f1d1d;
+        border-color: #ef4444;
+      }
+      .btn {
+        margin-top: 16px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        background: #2563eb;
+        color: white;
+        display: none;
+      }
+      .footer {
+        margin-top: 14px;
+        text-align: center;
+        font-size: 14px;
+        color: #cbd5f5;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app">
+      <h1>Preposition & Phrasal Verb Practice</h1>
+
+      <div class="card">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+        <button class="btn" id="nextBtn">Next</button>
+      </div>
+
+      <div class="footer">
+        Question <span id="current">1</span> / <span id="total"></span>
+      </div>
+    </div>
+
+    <script>
+      const quiz = [
+        /* 🔹 ORIGINAL 33 QUESTIONS (UNCHANGED) */
+        {
+          q: "I was totally baffled — Nina’s behaviour.",
+          o: ["by", "for", "of", "on"],
+          a: 0,
+        },
+        {
+          q: "I base my conclusions — market research.",
+          o: ["with", "on", "from", "for"],
+          a: 1,
+        },
+        {
+          q: "Have you ever been — the longest sea beach in the world?",
+          o: ["up", "to", "in", "on"],
+          a: 1,
+        },
+        {
+          q: "Have you ever been — New York?",
+          o: ["to", "at", "in", "on"],
+          a: 0,
+        },
+        {
+          q: "He begged the favour — me.",
+          o: ["from", "of", "by", "to"],
+          a: 1,
+        },
+        {
+          q: "This is not my pen, it belongs — a colleague of mine.",
+          o: ["with", "on", "to", "in"],
+          a: 2,
+        },
+        {
+          q: "He was bent — walking the entire distance.",
+          o: ["with", "for", "about", "on"],
+          a: 3,
+        },
+        {
+          q: "He is bent — going to the meeting.",
+          o: ["with", "for", "about", "on"],
+          a: 3,
+        },
+        {
+          q: "The villagers are bereft — modern facilities.",
+          o: ["from", "at", "of", "for"],
+          a: 2,
+        },
+        {
+          q: "Our path is beset — difficulties.",
+          o: ["with", "under", "of", "against"],
+          a: 0,
+        },
+        {
+          q: "The gifts will be bestowed — the guests.",
+          o: ["over", "at", "on", "for"],
+          a: 2,
+        },
+        {
+          q: "I have no bias — late marriage.",
+          o: ["towards", "for", "against", "at"],
+          a: 0,
+        },
+        {
+          q: "Tolstoy was blessed — thirteen children but he was not blessed — all of them.",
+          o: ["with, for", "with, in", "with, by", "with, on"],
+          a: 1,
+        },
+        {
+          q: "The police tried to blame the accident — the poor rickshaw puller.",
+          o: ["for", "to", "over", "on"],
+          a: 3,
+        },
+        { q: "She was blessed — a son.", o: ["by", "for", "in", "with"], a: 3 },
+        {
+          q: "Baby is blessed — good health.",
+          o: ["by", "for", "in", "with"],
+          a: 3,
+        },
+        {
+          q: "You should not blush — shame at your own mistake.",
+          o: ["at", "on", "upon", "with"],
+          a: 3,
+        },
+        {
+          q: "The man was blind — his left eye.",
+          o: ["of", "on", "to", "with"],
+          a: 0,
+        },
+        {
+          q: "The man is blind — one eye.",
+          o: ["of", "on", "to", "with"],
+          a: 0,
+        },
+
+        {
+          q: "The engine blows — carbon-di-oxide.",
+          o: ["away", "off", "out", "up"],
+          a: 1,
+        },
+        { q: "Blow — the lamp.", o: ["out", "of", "up", "off"], a: 0 },
+        {
+          q: "The child blew — the candle.",
+          o: ["out", "over", "in", "with"],
+          a: 0,
+        },
+        {
+          q: "The lights have been blown — by the strong wind.",
+          o: ["out", "away", "up", "off"],
+          a: 0,
+        },
+
+        {
+          q: "His health has — because of hard labour.",
+          o: ["broken down", "broken up", "broken out", "broken into"],
+          a: 0,
+        },
+        {
+          q: "My son’s health has — because of pneumonia.",
+          o: ["broken down", "broken up", "broken out", "broken into"],
+          a: 0,
+        },
+        {
+          q: "Hard labour has — him.",
+          o: ["broken down", "broken on", "broken out", "broken upon"],
+          a: 0,
+        },
+        {
+          q: "The student broke off in the middle of the debate.",
+          o: ["to shout loudly", "to stop suddenly", "to feel weak", "none"],
+          a: 1,
+        },
+        {
+          q: "It’s impolite to break — when someone else is talking.",
+          o: ["in", "on", "into", "off"],
+          a: 0,
+        },
+        {
+          q: "The thief broke — the house last night.",
+          o: ["in", "into", "at", "among"],
+          a: 1,
+        },
+        {
+          q: "Thieves broke — my house.",
+          o: ["in", "into", "at", "among"],
+          a: 1,
+        },
+        {
+          q: "Outbreak means —",
+          o: ["break out", "break into", "break down", "break up"],
+          a: 0,
+        },
+        {
+          q: "He was driving when his car broke —.",
+          o: ["out", "off", "in", "down"],
+          a: 3,
+        },
+        {
+          q: "This computer is useless; it’s always breaking —.",
+          o: ["out", "off", "in", "down"],
+          a: 3,
+        },
+
+        /* 🔹 NEW QUESTIONS (6–32) */
+        {
+          q: "Instead of ‘tolerate’ we can say –",
+          o: ["Bear up", "Bear on", "Bear in", "Bear with"],
+          a: 3,
+        },
+        {
+          q: "Instead of ‘confirm’ we can say –",
+          o: ["bear out", "bear on", "bear to", "bear off"],
+          a: 0,
+        },
+        {
+          q: "Your report bears out his history.",
+          o: ["cancels", "disregards", "confirms", "consolidates"],
+          a: 2,
+        },
+        {
+          q: "The tree has been blown — by the storm.",
+          o: ["away", "up", "off", "out"],
+          a: 0,
+        },
+        {
+          q: "The Second World War broke — in September, 1939.",
+          o: ["through", "away", "out", "in"],
+          a: 2,
+        },
+        {
+          q: "When the war broke — my father joined the army.",
+          o: ["through", "away", "out", "in"],
+          a: 2,
+        },
+        {
+          q: "World War II broke out in 1939.",
+          o: ["became worse", "started", "finished", "was cancelled"],
+          a: 1,
+        },
+        {
+          q: "Measles had — in the village.",
+          o: [
+            "come out",
+            "broken out",
+            "checked out",
+            "set out",
+            "brought out",
+          ],
+          a: 1,
+        },
+        {
+          q: "His pride has — his ruin.",
+          o: ["brought up", "brought down", "brought about", "brought around"],
+          a: 2,
+        },
+        {
+          q: "Bring off means —",
+          o: ["Rescue", "Produce", "Reduce", "Increase"],
+          a: 0,
+        },
+        {
+          q: "Working under pressure brings — the best in him.",
+          o: ["out", "up", "through", "across"],
+          a: 0,
+        },
+        {
+          q: "He brought — a new edition of his book.",
+          o: ["on", "in", "out", "to"],
+          a: 2,
+        },
+        {
+          q: "Publish means —",
+          o: ["bring about", "bring forth", "bring out", "bring up"],
+          a: 2,
+        },
+        {
+          q: "His aunt brought him — when his parents died.",
+          o: ["grown", "up", "over", "off"],
+          a: 1,
+        },
+        {
+          q: "Her aunt brought her —.",
+          o: ["grown", "up", "over", "off"],
+          a: 1,
+        },
+        {
+          q: "The timely rain — good crops.",
+          o: ["brings in", "brings about", "brings up", "brings forth"],
+          a: 3,
+        },
+        {
+          q: "The girl burst — tears.",
+          o: ["into", "on", "with", "out"],
+          a: 0,
+        },
+        {
+          q: "The widow burst — tears.",
+          o: ["into", "to", "over", "for"],
+          a: 0,
+        },
+      ];
+
+      quiz.sort(() => Math.random() - 0.5);
+
+      let index = 0,
+        score = 0;
+      const qBox = document.getElementById("question");
+      const optBox = document.getElementById("options");
+      const nextBtn = document.getElementById("nextBtn");
+      const current = document.getElementById("current");
+      const total = document.getElementById("total");
+
+      total.innerText = quiz.length;
+
+      function loadQ() {
+        const d = quiz[index];
+        qBox.innerText = d.q;
+        optBox.innerHTML = "";
+        nextBtn.style.display = "none";
+        current.innerText = index + 1;
+
+        d.o.forEach((op, i) => {
+          const div = document.createElement("div");
+          div.className = "option";
+          div.innerText = op;
+          div.onclick = () => select(div, i);
+          optBox.appendChild(div);
+        });
+      }
+
+      function select(el, i) {
+        const correct = quiz[index].a;
+        const all = document.querySelectorAll(".option");
+        all.forEach((o) => (o.onclick = null));
+
+        if (i === correct) {
+          el.classList.add("correct");
+          score++;
+        } else {
+          el.classList.add("wrong");
+          all[correct].classList.add("correct");
+        }
+        nextBtn.style.display = "block";
+      }
+
+      nextBtn.onclick = () => {
+        index++;
+        if (index < quiz.length) {
+          loadQ();
+        } else {
+          qBox.innerText = "Practice Completed 🎉";
+          optBox.innerHTML = `<div class="option correct">Score : ${score} / ${quiz.length}</div>`;
+          document.querySelector(".footer").innerText = "Well done!";
+        }
+      };
+
+      loadQ();
+    </script>
+  </body>
+</html>
